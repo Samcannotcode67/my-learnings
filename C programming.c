@@ -1,0 +1,464 @@
+#include "stdio.h"
+#include <stdlib.h>
+#include <time.h>
+#include <string.h>
+
+// day 1 hands on exercise
+void day1_exercise(void) {
+    int age = 20;
+    double height = 5.9;
+    printf("I am %d years old and my height is %lf. \n", age, height);
+}
+
+// day 2 hands on exercise
+
+void day2_exercise(void) {
+    double bill = 45.00;
+    double tip = bill * 0.20;
+    double total = bill + tip;
+    printf("the total bill is %lf. \n", total);
+}
+
+//day 3 hands on exercise
+void day3_exercise(void) {
+    int current_age;
+    printf("Enter your current age: ");
+    scanf("%d", &current_age);
+    int future_age = current_age + 10;
+    printf("In 10 years you will be %d years old. \n", future_age);
+}
+
+//day 4 hands on exercise
+void day4_exercise(void) {
+    int secret_number = 7;
+    int user_guess;
+    printf("Enter your guess: ");
+    scanf("%d", &user_guess);
+    if (user_guess == secret_number) {
+        puts("You have guessed the numebr");
+    }
+    else if (user_guess < secret_number) {
+            puts("Your guess is too low");
+        } 
+    else {
+            puts("Your guess is too high");
+        }
+}
+
+//day 5 hands on exercise
+void day5_exercise(void) {
+    for (int i = 10; i> 0; --i) {
+        printf("T-minus %d seconds \n", i);
+    }
+}
+
+//day 6 hands on exercise
+
+void day6_exercise(void) {
+    srand(time(NULL));
+    int loot_roll = (rand() % 100) + 1; // rand() % amount of numbers + starting numbers
+    printf("You rolled %d! \n", loot_roll);
+    if (loot_roll > 90) {
+        puts("You found a legendary sword");
+    }
+    else if (loot_roll > 50) {
+        puts("You have found a rare shield!");
+    }
+    else {
+        puts("You have found a common potion");
+    }
+}
+// day 7 mini project
+void day7_exercise(void) {
+    srand(time(NULL));
+    int playerHP = 50;
+    int bossHP = 50;
+    int Action;
+    while (playerHP > 0 && bossHP > 0) {
+        printf("Type 1 to attack, 2 to heal: \n");
+        scanf("%d", &Action);
+        if (Action == 1) {
+            int attack = (rand() % 11) + 5;
+            bossHP -= attack;
+            printf("Damage dealt: %d BossHealth remaining: %d. \n", attack, bossHP);
+        }
+        if (Action == 2) {
+            int heal = (rand() % 11) + 10;
+            playerHP += heal;
+            printf("Healed: %d health! HP: %d. \n", heal, playerHP);
+        }
+        if (bossHP > 0) {
+            int bossAttack = (rand() % 11) + 5;
+            playerHP -= bossAttack;
+            printf("Boss Dealt %d damage! Health remaining: %d. \n",bossAttack, playerHP);
+        }
+    }
+    if (playerHP > 0 && bossHP <= 0) {
+        puts("You have won!");
+    }
+    else {
+        puts("you have lost!");
+    }
+}
+
+//day 8 hands on exercise
+void day8_exercise(void) {
+    int top_scores[3] = {7, 11, 30};
+    for (int i = 0; i < 3; ++i) {
+        printf("Rank %d: %d points \n", i + 1, top_scores[i]);
+    }
+}
+
+//day 9 theory practice
+void string_memo(void) {
+    char secret[] = "Dragon";
+    char guess[20];
+    scanf("%19s", guess);
+    
+}
+//day 9 hands on exercise
+void day9_exercise(void) {
+    char hero_name[20];
+    char password[20];
+    scanf("%19s", hero_name);
+    scanf("%19s", password);
+    if (strcmp(password, "phoenix") == 0) {
+        printf("Welcome to the guild, %s! (Name Length: %zu) \n", hero_name, strlen(hero_name));
+    }
+    else {
+        puts("Access denied");
+    }
+}
+
+//day 10 hands on exercise
+void day10_exercise(void) {
+    int player_gold = 100;
+    int *cursed_amulet = &player_gold;
+    printf("Starting gold: %d \n", player_gold);
+    *cursed_amulet = 0;
+    printf("player_gold: %d \n", player_gold);
+}
+
+// day 11 hands on exercise
+void day11_exercise(void) {
+    int treasure_trail[4] = {
+        50, 150, 300, 500
+    };
+    int *tracker = treasure_trail;
+    for (int i = 0; i < 4; ++i) {
+        printf("Step %d reveals %d gold \n", i + 1, *(tracker + i));
+    }
+}
+
+//day 12 hands on exercise
+struct Hero{ 
+    char name[20];
+    int hp;
+    int level;
+};
+void day12_exercise(void) {
+    struct Hero player = { .name = "Steve", .level = 1, .hp = 100};
+    printf(" Hero: %s | level: %d | hp: %d \n", player.name, player.level, player.hp);
+    struct Hero *hero_ptr = &player;
+    hero_ptr->level += 1;
+    hero_ptr->hp += 25;
+    printf("Hero: %s | level: %d | hp: %d \n", player.name, player.level, player.hp);
+}
+
+// day 13 hands on exercise 1
+enum ClassType {
+        FIGHTER,
+        WITCH,
+        ROUGUE
+    };
+void day13_1_exercise(void) {
+    struct PartyMember {
+        char Name[20];
+        enum ClassType role;
+        int hp;
+    };
+
+    struct PartyMember party[3] = {
+        {
+            .Name = "Aria", 
+            .role = WITCH, 
+            .hp = 80
+        },
+        {
+            .Name = "Bram",
+            .role = FIGHTER,
+            .hp = 140
+        },
+        {
+            .Name = "Nyx",
+            .role = ROUGUE,
+            .hp = 100
+        }
+    };
+    for (int i = 0; i < 3; ++i) {
+        printf("%s has %d HP \n", party[i].Name, party[i].role);
+    }
+}
+
+// day 13 hands on exercise 2
+enum HeroClass {
+    WARRIOR,
+    MAGE,
+    ARCHER
+};
+void day13_2_exercise(void) {
+    struct GuildMember {
+        char Name[20];
+        enum HeroClass role;
+        int hp;
+    };
+    struct GuildMember roster[3] = {
+        {
+            .Name = "Bob",
+            .role = WARRIOR,
+            .hp = 100
+        },
+        {
+            .Name = "Sam",
+            .role = MAGE,
+            .hp = 140
+        },
+        {
+            .Name = "Max",
+            .role = ARCHER,
+            .hp = 80
+        }
+    };
+    for (int i = 0; i < 3; ++i) {
+        printf("MEMBER: %s | HP: %d \n", roster[i].Name, roster[i].hp);
+        if (roster[i].hp < 100) {
+            roster[i].hp += 20;
+            printf(" -> healed %s to %d HP! \n", roster[i].Name, roster[i].hp);
+        }
+    }
+}
+
+//day 14 hands on exercise
+enum ServiceStatus {
+    ONLINE,
+    DEGRADED,
+    OFFLINE
+};
+struct ServerNode {
+    char hostname[20];
+    enum ServiceStatus status;
+    int cpu_load;
+};
+void rebalance_node(struct ServerNode *node, int reduction) {
+    node->cpu_load -= reduction;
+    if (node->cpu_load < 0) {
+        node->cpu_load = 0;
+    }
+    if (node->cpu_load < 75) {
+        node->status = ONLINE; 
+        printf("[balanced] %s -> cpu: %d%% \n", node->hostname, reduction);
+    }
+}
+
+void day14_exercise(void) {
+    srand(time(NULL));
+    struct ServerNode cluster[3] = {
+       {
+        .hostname = "api-01",
+        .status = ONLINE,
+        .cpu_load = 40
+       },
+       {
+        .hostname = "db-01",
+        .status = ONLINE,
+        .cpu_load = 40
+       },
+       {
+        .hostname = "auth-01",
+        .status = ONLINE,
+        .cpu_load = 40
+       }
+    };
+    for (int cycle = 1; cycle <=3; ++cycle) {
+        int idx = rand() % 3;
+        int spike = (rand() % 26) + 20;
+        cluster[idx].cpu_load += spike;
+        if (cluster[idx].cpu_load > 100) {
+            cluster[idx].cpu_load = 100;
+        }
+        if (cluster[idx].cpu_load >= 90) {
+            cluster[idx].status = OFFLINE;
+        }
+        else if (cluster[idx].cpu_load >= 75) {
+            cluster[idx].status = DEGRADED;
+        }
+        else {
+            cluster[idx].status = ONLINE;
+        }
+        printf("[Cycle %d] Traffic spike +%d%% on %s (cpu: %d%%) \n", cycle, spike, cluster[idx].hostname, cluster[idx].cpu_load);
+        char choice[10];
+        printf("\n Run cluster load-balancer (yes/no)");
+        scanf("%9s",choice);
+        if (strcmp(choice, "yes") == 0) {
+            for (int i = 0; i < 3; ++i) {
+                rebalance_node(&cluster[i],20);
+            }
+        }
+    }
+            int healthy_nodes = 0;
+            printf("\n--- Final Cluster Status ---\n");
+            for (int i = 0; i < 3; ++i) {
+                printf("Node: %s | Final CPU: %d%%\n", cluster[i].hostname, cluster[i].cpu_load);
+                if (cluster[i].status == ONLINE) {
+                    healthy_nodes += 1;
+                }
+            }
+            printf("SLA REPORT: %d/3 nodes healthy.\n", healthy_nodes);
+}
+    
+//day 15 hands on exercise
+void day15_exercise(void) {
+    long balance = 1000;
+    char input[50];
+    printf("Current balance: $%ld\nEnter transfer amount: ", balance);
+    if (fgets(input, sizeof(input), stdin) == NULL) {
+        printf("Input Error\n");
+        return;
+    }
+    char *end_ptr;
+    long amount = strtol(input, &end_ptr, 10);
+    if (end_ptr == input || (*end_ptr != '\n' && *end_ptr != '\0')) {
+        printf("Transaction rejected: Not a valid whole number \n");
+    }
+    else if (amount <= 0 || amount > balance) {
+        printf("Transaction Rejected: Amount ust be between $1 and $%ld\n", balance);
+    }
+    else {
+        balance -= amount;
+        printf("Transaction successful! New balance: $%ld\n", balance);
+    }
+}
+
+//day 16 hands on exercise
+struct Transaction {
+    char sender[20];
+    char receiver[20];
+    long amount;
+};
+void format_receipt(const struct Transaction *tx, char *out_buf, size_t buf_size) {
+    int written = snprintf(out_buf, buf_size, "TX: %s -> %s ($%ld)", tx->sender, tx->receiver, tx->amount);
+    if (written < 0 || (size_t)written >= buf_size) {
+        printf("[Warning] Receipt was truncated \n");
+    }
+}
+void day16_exercise(void) {
+    const long MAX_TRANSFER = 5000;
+    struct Transaction payment = {
+        .sender = "Alice",
+        .receiver = "Bob",
+        .amount = 1250
+    };
+    if (payment.amount > MAX_TRANSFER) {
+        printf("Blocked: Exceeds daily limit of $%ld\n", MAX_TRANSFER);
+        return;
+    }
+    char receipt[64];
+    format_receipt(&payment, receipt, sizeof(receipt));
+    printf("Audit log: %s\n", receipt);
+}
+// day 17 hands on exercise
+void day17_exercise(void){
+    char input[50];
+    printf("How many servers do you want to benchmark?\n");
+    if (fgets(input, sizeof(input), stdin) == NULL) {
+        printf("Invalid Server count\n");
+        return;
+    }
+    
+    char *endptr;
+    long count = strtol(input, &endptr, 10);
+    if (endptr == input || (*endptr != '\n' && *endptr != '\0') || count < 1 || count > 100) {
+        printf("Invalid server count \n");
+        return;
+    }
+    long *latencies = malloc((size_t)count * sizeof *latencies);
+    if (latencies == NULL) {
+        printf("Memory Allocation failed\n");
+        return;
+    }
+    for (int i = 0; i < count; ++i) {
+       latencies[i] = (i + 1) * 15;
+       printf("Server #%d response time: %ld ms\n", i + 1, latencies[i]); 
+    }
+    free(latencies);
+    latencies = NULL;
+}
+// master menu
+int main(void) {
+    int choice;
+    printf("Type the day of the hands on exercise you wish to view: ");
+    scanf("%d", &choice);
+    getchar();
+
+    switch(choice) {
+        case 1:
+            day1_exercise();
+            break;
+        case 2:
+            day2_exercise();
+            break;
+        case 3:
+            day3_exercise();
+            break;
+        case 4:
+            day4_exercise();
+            break;
+        case 5:
+            day5_exercise();
+            break;
+        case 6:
+            day6_exercise();
+            break;
+        case 7:
+            day7_exercise();
+            break;
+        case 8:
+            day8_exercise();
+            break;
+        case 9:
+            day9_exercise();
+            break;
+        case 10:
+            day10_exercise();
+            break;
+        case 11:
+            day11_exercise();
+            break;
+        case 12:
+            day12_exercise();
+            break;
+        case 13:
+            day13_1_exercise();
+            break; 
+        case 14:
+            day13_2_exercise();
+            break;
+        case 15:
+            day14_exercise();
+            break;
+        case 16:
+            day15_exercise();
+            break;
+        case 17:
+            day16_exercise();
+            break;
+        case 18:
+            day17_exercise();
+            break;
+
+        default:
+            puts("Invalid Choice");
+            break;
+    }
+    return 0;
+}
