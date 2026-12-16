@@ -446,6 +446,26 @@ void day18_exercise(void) {
         printf("Entry saved to audit_log.txt \n");
     }
 }
+// day 19 hands on exercise
+void day19_exercise(void) {
+    FILE *log_file = fopen("audit_log.txt", "r");
+    if (log_file == NULL) {
+        printf("Could not read audit_log.txt. Please run day 18 first!\n");
+        return;
+    }
+    char line[128];
+    int line_number = 0;
+    printf("\n---- Saved Audit Logs ----\n");
+    while (fgets(line, sizeof(line), log_file) != NULL) {
+        ++line_number;
+        printf("%d: %s", line_number, line);
+    }
+    if (ferror(log_file)) {
+        printf("Error: something went wrong while reading the file\n");
+    }
+    fclose(log_file);
+    printf("Total lines read: %d\n", line_number);
+}
 // master menu
 int main(void) {
     int choice;
@@ -513,6 +533,9 @@ int main(void) {
             break;
         case 20:
             day18_exercise();
+            break;
+        case 21:
+            day19_exercise();
             break;
 
         default:
