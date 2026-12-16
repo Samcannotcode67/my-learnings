@@ -393,6 +393,59 @@ void day17_exercise(void){
     free(latencies);
     latencies = NULL;
 }
+// day 17 bonus exercise
+void day17_bonus_exercise(void) {
+    printf("How many days of sales you wish to track? \n");
+    char input[50];
+    if (fgets(input, sizeof(input), stdin) == NULL) {
+        printf("Invalid number\n");
+        return;
+    }
+
+    char *endpntr;
+    long days = strtol(input, &endpntr, 10);
+    if (endpntr == input || (*endpntr != '\n' && *endpntr != '\0') || days < 1 || days > 30) {
+        printf("Invalid number of days \n");
+        return;
+    }
+    long *sales = malloc((size_t)days * sizeof *sales);
+    if (sales == NULL)
+    {
+        printf("Memory allocation failed. \n");
+        return;
+    }
+    long total_sales = 0;
+    for (int i = 0; i < days; ++i) {
+        sales[i] = (i + 1) * 100;
+        total_sales += sales[i];
+        printf("Day %d sales: $%ld. \n", i + 1, sales[i]);
+    }
+    printf("Total revenue: $%ld. \n", total_sales);
+    printf("Average daily revenue: $%ld.\n", total_sales/days);
+    free(sales);
+    sales = NULL;
+}
+// day 18 hands on exercise
+void day18_exercise(void) {
+    char message[100];
+    printf("Enter log audit entry: \n");
+    if (fgets(message, sizeof(message), stdin) == NULL) {
+        printf("Input error \n");
+        return;
+    }
+    FILE *log_file = fopen("audit_log.txt", "a");
+    if (log_file == NULL) {
+        printf("could not open file \n");
+        return;
+    }
+    fprintf(log_file, "[AUDIT] %s", message);
+    if (fclose(log_file) != 0) {
+        printf("Failed to close file. Please try again\n");
+    }
+    else {
+        printf("Entry saved to audit_log.txt \n");
+    }
+}
 // master menu
 int main(void) {
     int choice;
@@ -454,6 +507,12 @@ int main(void) {
             break;
         case 18:
             day17_exercise();
+            break;
+        case 19:
+            day17_bonus_exercise();
+            break;
+        case 20:
+            day18_exercise();
             break;
 
         default:
