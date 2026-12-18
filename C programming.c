@@ -469,11 +469,10 @@ void day19_exercise(void) {
 // day 20 hands on exercise
 #include "health_check.h"
 void day20_exercise(void) {
-    struct ServiceReport api[10] = {
-            {.serviceName = "Payment-API",
-            .is_healthy = 1
-            }
-        };
+    struct ServiceReport api = {
+        .serviceName = "Payement-API",
+        .is_healthy = 1
+    };
     struct ServiceReport worker = {
         .serviceName = "Auth-worker",
         .is_healthy = 0
