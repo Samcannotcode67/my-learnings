@@ -466,6 +466,21 @@ void day19_exercise(void) {
     fclose(log_file);
     printf("Total lines read: %d\n", line_number);
 }
+// day 20 hands on exercise
+#include "health_check.h"
+void day20_exercise(void) {
+    struct ServiceReport api[10] = {
+            {.serviceName = "Payment-API",
+            .is_healthy = 1
+            }
+        };
+    struct ServiceReport worker = {
+        .serviceName = "Auth-worker",
+        .is_healthy = 0
+    };
+    print_service_report(&api);
+    print_service_report(&worker);
+}
 // master menu
 int main(void) {
     int choice;
@@ -536,6 +551,9 @@ int main(void) {
             break;
         case 21:
             day19_exercise();
+            break;
+        case 22:
+            day20_exercise();
             break;
 
         default:
