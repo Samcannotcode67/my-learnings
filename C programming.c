@@ -489,7 +489,7 @@ void day20_bonus_exercise(void) {
     };
     print_account(&my_acc);
     deposit_funds(&my_acc, 250);
-    deposit_fund(&my_acc, -50);
+    deposit_funds(&my_acc, -50);
     print_account(&my_acc);
 }
 // master menu
