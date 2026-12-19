@@ -480,6 +480,18 @@ void day20_exercise(void) {
     print_service_report(&api);
     print_service_report(&worker);
 }
+//day 20 bonus exercise
+#include "bank_account.h"
+void day20_bonus_exercise(void) {
+    struct BankAccount my_acc = {
+        .Owner = "Alice",
+        .balance = 500
+    };
+    print_account(&my_acc);
+    deposit_funds(&my_acc, 250);
+    deposit_fund(&my_acc, -50);
+    print_account(&my_acc);
+}
 // master menu
 int main(void) {
     int choice;
@@ -554,7 +566,10 @@ int main(void) {
         case 22:
             day20_exercise();
             break;
-
+        case 23:
+            day20_bonus_exercise();
+            break;
+        
         default:
             puts("Invalid Choice");
             break;
