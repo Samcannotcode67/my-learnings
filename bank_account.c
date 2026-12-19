@@ -14,7 +14,9 @@ void deposit_funds(struct BankAccount *acc, long amount) {
     }
 }
 void print_account(const struct BankAccount *acc) {
-        if (acc == NULL) {
-            printf("Account %s | Balance: $%ld\n", acc->Owner, acc->balance);
-        }
+    if (acc == NULL) {
+        return;
+    }
+    printf("Account %s | Balance: $%ld\n", acc->Owner, acc->balance);
+        
     }
