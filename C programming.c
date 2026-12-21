@@ -492,10 +492,150 @@ void day20_bonus_exercise(void) {
     deposit_funds(&my_acc, -50);
     print_account(&my_acc);
 }
+//day 21 hands on exercise
+enum TxStatus {
+    TX_PENDING,
+    TX_APPROVED,
+    TX_DECLINED,
+    TX_REFUNDED
+};
+struct PaymentRecord {
+    long id;
+    long amount;
+    enum TxStatus status;
+};
+void print_payment(const struct PaymentRecord *p) {
+    if (p == NULL) {
+        return;
+    }
+    printf("Payment #%ld (%ld) Status: ", p->id, p->amount);
+    switch (p->status) {
+        case TX_PENDING:
+            printf("PENDING\n");
+            break;
+        case TX_APPROVED:
+            printf("APPROVED\n");
+            break;
+        case TX_DECLINED:
+            printf("DECLINED\n");
+            break;
+        case TX_REFUNDED:
+            printf("REFUNDED\n");
+            break;
+        default:
+            puts("UNKNOWN");
+            break;
+    }
+}
+void day21_exercise(void) {
+    struct PaymentRecord records[3] = {
+        {.id = 101, .amount = 250, .status = TX_APPROVED},
+        {.id = 102, .amount = 90, .status = TX_PENDING},
+        {.id = 103, .amount = 5000, .status = TX_DECLINED}
+    };
+    for (int i = 0; i < 3; ++i) {
+        print_payment(&records[i]);
+    }
+}
+// day 22 hands on exercise
+typedef enum {
+    EVENT_ERROR,
+    EVENT_LATENCY
+} EventKind;
+typedef union {
+    int error_code;
+    long latency_ms;
+} EventData;
+typedef struct {
+    char service[24];
+    EventKind kind;
+    EventData data;
+} ServerEvent;
+void print_event(const ServerEvent *ev) {
+    if (ev == NULL) {
+        return;
+    }
+    printf("[%s]\n", ev->service);
+    switch(ev->kind) {
+        case EVENT_ERROR:
+            printf("Error code %d\n", ev->data.error_code);
+            break;
+        case EVENT_LATENCY:
+            printf("Latency: %ld ms\n", ev->data.latency_ms);
+            break;
+        default:
+            printf("Unknown Event type\n");
+            break;
+    }
+}
+void day22_exercise(void) {
+    ServerEvent e1 = {
+        .service = "Auth-API",
+        .kind = EVENT_ERROR,
+        .data.error_code = 503
+    };
+    ServerEvent e2 = {
+        .service = "Payement-DB",
+        .kind = EVENT_LATENCY,
+        .data.latency_ms = 42
+    };
+    print_event(&e1);
+    print_event(&e2);
+}
+//day 23 hands on exercise
+typedef long (*FeeStratergy)(long amount);
+long flat_fee(long amount) {
+    (void)amount;
+    return 5;
+}
+long percent_fee(long amount) {
+    return amount / 10;
+}
+void process_payment(long amount, FeeStratergy calc_fee) {
+    if (calc_fee == NULL) {
+        printf("ERROR: No fee stratergy set\n");
+        return;
+    }
+    long fee = calc_fee(amount);
+    printf("Amount: $%ld | Fee: $%ld | Total: $%ld\n", amount, fee, amount + fee);
+}
+
+void day23_exercise(void) {
+    process_payment(100, flat_fee);
+    process_payment(100, percent_fee);
+    process_payment(100, NULL);
+}
 // master menu
 int main(void) {
     int choice;
-    printf("Type the day of the hands on exercise you wish to view: ");
+    printf("\n---EXERCISE ID---\n");
+    puts("1: Day 1");
+    puts("2: Day 2");
+    puts("3: Day 3");
+    puts("4: Day 4");
+    puts("5: Day 5");
+    puts("6: Day 6");
+    puts("7: Day 7");
+    puts("8: Day 8");
+    puts("9: Day 9");
+    puts("10: Day 10");
+    puts("11: Day 11");
+    puts("12: Day 12");
+    puts("13: Day 13.1");
+    puts("14: Day 13.2");
+    puts("15: Day 14");
+    puts("16: Day 15");
+    puts("17: Day 16");
+    puts("18: Day 17");
+    puts("19: Day 17.2");
+    puts("20: Day 18");
+    puts("21: Day 19");
+    puts("22: Day 20");
+    puts("23: Day 20.2");
+    puts("24: Day 21");
+    puts("25: Day 22");
+    puts("26: Day 23");
+    printf("Please enter the exercise ID you wish to view: \n");
     scanf("%d", &choice);
     getchar();
 
@@ -568,6 +708,15 @@ int main(void) {
             break;
         case 23:
             day20_bonus_exercise();
+            break;
+        case 24:
+            day21_exercise();
+            break;
+        case 25:
+            day22_exercise();
+            break;
+        case 26:
+            day23_exercise();
             break;
         
         default:
