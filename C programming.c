@@ -605,6 +605,32 @@ void day23_exercise(void) {
     process_payment(100, percent_fee);
     process_payment(100, NULL);
 }
+//day 24 hands on exercise
+void day24_exercise(void) {
+    size_t initial_count = 2;
+    long *latencies = malloc(initial_count * sizeof *latencies);
+    if (latencies == NULL) {
+        printf("Initial Allocation failed\n");
+        return;
+    }
+    latencies[0] = 20;
+    latencies[1] = 35;
+    size_t new_count = 4;
+    long *temp = realloc(latencies, new_count * sizeof *latencies);
+    if (temp == NULL ) {
+        printf("Reallocation failed\n");
+        free(latencies);
+        return;
+    }
+    latencies = temp;
+    latencies[2] = 50;
+    latencies[3] = 18;
+    for (size_t i = 0; i < new_count; ++i) {
+        printf("SERVER #%zu latency: %ld ms\n", i + 1, latencies[i]);
+    }
+    free(latencies);
+    latencies = NULL;
+}
 // master menu
 int main(void) {
     int choice;
@@ -635,6 +661,7 @@ int main(void) {
     puts("24: Day 21");
     puts("25: Day 22");
     puts("26: Day 23");
+    puts("27: Day 24)");
     printf("Please enter the exercise ID you wish to view: \n");
     scanf("%d", &choice);
     getchar();
@@ -717,6 +744,9 @@ int main(void) {
             break;
         case 26:
             day23_exercise();
+            break;
+        case 27:
+            day24_exercise();
             break;
         
         default:
