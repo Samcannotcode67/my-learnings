@@ -1,6 +1,4 @@
-"""rose.py — a gift arrives, opens, and grows into a red rose that spells a message.
-  --opt message="for you"   the words the petals form at the end
-An 18 s seamless loop: it starts and ends on an empty night."""
+
 import argparse
 import math
 import os
@@ -15,22 +13,20 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 
-# =============================================================================
-# Embedded asciivid engine (layout, math/rt, 3D point splatting, music, player)
-# =============================================================================
+
 def _find_mono_font():
     candidates = [
-        # Linux
+        
         "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
         "/usr/share/fonts/truetype/liberation2/LiberationMono-Bold.ttf",
         "/usr/share/fonts/truetype/ubuntu/UbuntuMono-B.ttf",
-        # macOS
+        
         "/System/Library/Fonts/Menlo.ttc",
         "/System/Library/Fonts/SFNSMono.ttf",
         "/Library/Fonts/Courier New Bold.ttf",
-        # Windows
+        
         "C:/Windows/Fonts/consolab.ttf",
         "C:/Windows/Fonts/consola.ttf",
         "C:/Windows/Fonts/courbd.ttf",
@@ -61,7 +57,7 @@ class _Music:
 
     @staticmethod
     def synthesize(events, duration, sr=44100):
-        """Render soft bell tones for (time_s, freq_hz, amp) note events."""
+        
         n = int(round(duration * sr))
         buf = np.zeros(n, dtype=np.float64)
         for tt, freq, amp in events:
@@ -161,7 +157,7 @@ class _Pts:
         if not np.any(inb):
             return grid
         rows, cols, z, C = rows[inb], cols[inb], z[inb], C[inb]
-        # Painter's order: farthest first so nearest point wins each cell
+        
         order = np.argsort(-z)
         grid[rows[order], cols[order]] = C[order]
         return grid
@@ -181,9 +177,7 @@ pts = _Pts
 rt = _RT
 
 
-# =============================================================================
-# rose.py — exact animation code from the video
-# =============================================================================
+
 DURATION, D = 18.0, 5.2                   # seconds, camera distance
 ease = rt.smooth
 LIGHT = rt.unit([-.5, .8, -.6])
@@ -194,7 +188,7 @@ RED_DARK, RED_LIGHT = np.array([.2, 0, .03]), np.array([1, .12, .2])
 YREST, YBOT, YHEAD = -1.2, -1.1, .9       # box rest height, stem base, flower height
 rng = np.random.default_rng(2)
 
-# ---- the rose: 24 petals on a golden-angle spiral, innermost first
+
 PN, NU, NW = 24, 22, 16
 fr = np.arange(PN) / (PN - 1)
 theta = np.arange(PN) * 2.39996
@@ -245,8 +239,6 @@ def rose(b, scale, psi, head, t):
     return pos.reshape(-1, 3), (col * fade[:, None, None, None]).reshape(-1, 3)
 
 
-
-# ---- the gift box: body, lid, bow
 def faces(half, y0, y1, top, bottom, n=20):
     g = np.linspace(-half, half, n)
     A, Y = np.meshgrid(g, np.linspace(y0, y1, max(5, int(n * (y1 - y0) / (2 * half)))))
@@ -273,7 +265,6 @@ def ribbon(P, N):
 
 
 def bow():
-    """two loops and a knot, as three separate pieces"""
     th = np.linspace(0, 2 * np.pi, 110)
     loop = lambda sx: np.concatenate([np.stack([sx * (.3 + .26 * np.cos(th)) + sx * .03 * k,
                                                 .86 + .17 * np.sin(th), 0 * th + .03 * k], -1)
@@ -455,14 +446,8 @@ def frame(t, k, ctx):
              "petals falling" if t < 14.6 else f'"{ctx.msg}"' if t < 16.2 else "...")
     return Frame(np.clip(grid, 0, 1), small=empty & ~lit, hud=(stage,), colour=np.clip(tint, 0, 1))
 
-
-# =============================================================================
-# ASCII Renderer (PIL image + live window + ANSI terminal + MP4 export)
-# =============================================================================
-# Paul Bourke luminance ramp (dark -> bright), matching the exact characters in the video
 RAMP = " .,-:;i1lIrxnuvczoahkbdpqwmZO0QLCJUYX8BMW&%S@$"
 SMALL_RAMP = " .,-:;"
-
 
 class ASCIIRenderer:
     def __init__(self, width=720, height=720, handle="@samluvsronaldinho"):
